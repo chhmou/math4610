@@ -304,16 +304,15 @@
 
   <section id="exams">
     <h2>Midterm exam</h2>
-    <p>The midterm is a <strong>50-minute in-class exam on Fri, Oct 30</strong>, held during the regular class meeting in Old Main 207.</p>
+    <p>The midterm was a <strong>50-minute in-class exam on Fri, Oct 30</strong>, held during the regular class meeting in Old Main 207.</p>
     <div class="lectures hw" id="examList" style="margin-top:16px">
       <div class="lec">
         <span class="no">MT</span>
         <span class="due">Fri, Oct 30 · in class, 50 min</span>
-        <span><a href="https://usu.box.com/s/REPLACE-EXAM-LINK">Exam (PDF, USU login)</a></span>
-        <span><a href="https://usu.box.com/s/REPLACE-SOLN-LINK">Solutions (PDF, USU login)</a></span>
+        <span><a href="https://usu.box.com/s/71f1u4p51a6q09s0xekl57lqempk9uqu">Solutions (PDF, USU login)</a></span>
       </div>
     </div>
-    <p class="note">The practice midterm and its solutions are posted here before the exam. The exam paper and solutions are posted on USU Box after the exam; both require a USU sign-in to open.</p>
+    <p class="note">The midterm solutions are shared on USU Box and require a USU sign-in to open. The exam paper itself is not posted.</p>
   </section>
 
   <section id="project">
@@ -491,16 +490,6 @@
     practice.appendChild(fileLink(`${NOTES_BASE}practice-midterm.pdf`, "Practice exam (PDF)"));
     practice.appendChild(fileLink(`${NOTES_BASE}practice-midterm-soln.pdf`, "Solutions (PDF)"));
     examList.prepend(practice);
-
-    // Midterm links: hidden until the Box placeholders are replaced with real links.
-    document.querySelectorAll('#exams a').forEach(a => {
-      if (a.href.includes("REPLACE")) {
-        const span = document.createElement("span");
-        span.className = "pending";
-        span.textContent = a.textContent.replace(/\s*\(.*\)$/, "") + " — posted after the exam";
-        a.replaceWith(span);
-      }
-    });
 
     // Final project documents: upload these file names to the repo.
     //   [label, file, title, problems]
